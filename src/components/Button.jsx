@@ -7,13 +7,14 @@ const Button = ({
   font_thickness,
   padding,
   margin,
+  onClick,
 }) => {
   return (
     <>
       <div
         className={`${background} ${rounded} ${size} ${font_color} ${font_thickness} ${margin} ${padding} hover:shadow-md`}
       >
-        <button>{content}</button>
+        <button onClick={() => onClick?.(content)}>{content}</button>
       </div>
     </>
   );

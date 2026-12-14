@@ -7,20 +7,9 @@ const GameButton = ({
   game_requirnment,
   game_type,
   symbol_bg,
+  handleSelection,
+  selectedColor,
 }) => {
-  const [select, setSelect] = useState("UNSELECTED");
-  const [selectColor, setSelectColor] = useState("bg-gray-300");
-
-  const handleSelection = () => {
-    if (selectColor === "bg-gray-300") {
-      setSelect("SELECTED");
-      setSelectColor("bg-green-300");
-    } else {
-      setSelect("UNSELECTED");
-      setSelectColor("bg-gray-300");
-    }
-  };
-
   return (
     <>
       <div className="flex flex-col border-2 rounded-xl bg-gray-100 p-5 m-5 hover:shadow-xl">
@@ -34,9 +23,9 @@ const GameButton = ({
         <div className="flex flex-row justify-between items-center p-2">
           <div className="text-black font-bold text-2xl">{game_name}</div>
           <div
-            className={`${selectColor} rounded-xl p-2 font-mono font-semibold hover:shadow-lg`}
+            className={`${selectedColor} rounded-xl p-2 font-mono font-semibold hover:shadow-lg`}
           >
-            <button onClick={() => handleSelection()}>{select}</button>
+            <button onClick={() => handleSelection?.(game_name)}>select</button>
           </div>
         </div>
         <div className="font-light p-2">{game_description}</div>

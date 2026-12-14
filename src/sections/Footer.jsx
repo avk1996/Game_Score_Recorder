@@ -1,20 +1,33 @@
+import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import Text from "../components/Text";
 
-const Footer = () => {
+const Footer = ({ playerNo, selectedGame }) => {
+  const navigate = useNavigate();
+
+  const selectPlayerNames = () => {
+    navigate("/select_player", {
+      state: {
+        players: playerNo,
+        game: selectedGame,
+      },
+    });
+  };
+
   return (
     <>
       <div className="flex flex-row items-center">
         <Button
-          content="Create Chart ➡️"
+          content="Start ▶︎"
           font_color="text-white"
           background="bg-green-700"
           rounded="rounded-xl"
           margin="mr-2 mt-2"
           padding="p-2"
+          onClick={selectPlayerNames}
         />
         <Text
-          text_content="Game is selected | you can switch the game by chossing the tile above"
+          text_content={`${selectedGame ? selectedGame : "Game"} is selected | you can switch the game by chossing the tile above`}
           font_thickness="font-bold"
           font_size="text-2xl"
           extra_properties=""

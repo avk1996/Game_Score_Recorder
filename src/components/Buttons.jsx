@@ -1,81 +1,24 @@
+import { useState } from "react";
 import Button from "./../components/Button";
 
-const Buttons = ({ paddingEach, bgColorEach, fontColorEach }) => {
+const Buttons = ({ paddingEach, bgColorEach, fontColorEach, onSelect }) => {
+  const values = ["2", "3", "4", "5", "6", "7", "8", "9", "10"];
+
   return (
     <>
       <div className="flex flex-row size-10 items-center">
-        <Button
-          content="1"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="2"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="3"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="4"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="5"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="6"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="7"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
-        <Button
-          content="8"
-          font_color={fontColorEach}
-          background={bgColorEach}
-          rounded="rounded-xl"
-          margin="mr-2 mt-2"
-          padding={paddingEach}
-          size=""
-        />
+        {values.map((value) => (
+          <Button
+            key={value}
+            content={value}
+            font_color={fontColorEach}
+            background={bgColorEach}
+            padding={paddingEach}
+            rounded="rounded-xl"
+            margin="mr-2 mt-2"
+            onClick={onSelect}
+          />
+        ))}
       </div>
     </>
   );

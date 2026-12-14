@@ -1,7 +1,14 @@
 import Text from "./../components/Text";
 import Button from "../components/Button";
+import { useNavigate } from "react-router-dom";
 
-const Header = () => {
+const Header = ({ content }) => {
+  const navigate = useNavigate();
+
+  const handlePageChange = () => {
+    navigate("/");
+  };
+
   return (
     <>
       <div className="flex flex-row justify-between p-2 m-2">
@@ -19,8 +26,9 @@ const Header = () => {
             font_thickness="font-semibold"
             background="bg-gray-200"
             font_color="text-green-900"
-            content="Number PLAYERS SELECTED"
+            content={content}
             padding="p-2"
+            onClick={handlePageChange}
           />
         </div>
       </div>
