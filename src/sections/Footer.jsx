@@ -22,7 +22,7 @@ const Footer = ({ playerNo, selectedGame }) => {
           font_color="text-white"
           background="bg-green-700"
           rounded="rounded-xl"
-          margin="mr-2 mt-2"
+          margin="mr-2 mt-3"
           padding="p-2"
           onClick={selectPlayerNames}
         />
@@ -30,7 +30,7 @@ const Footer = ({ playerNo, selectedGame }) => {
           text_content={`${selectedGame ? selectedGame : "Game"} is selected | you can switch the game by chossing the tile above`}
           font_thickness="font-bold"
           font_size="text-2xl"
-          extra_properties=""
+          extra_properties="p-2"
         />
       </div>
     </>

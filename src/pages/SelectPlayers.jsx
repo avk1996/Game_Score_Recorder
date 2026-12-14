@@ -45,13 +45,13 @@ const SelectPlayers = () => {
         <div className="flex flex-row justify-self-end p-2 m-2">
           <button onClick={() => onClose()}>❌</button>
         </div>
-        <div className="bg-green-200 text-black rounded-lg">
+        <div className="bg-gray-200 text-black rounded-lg">
           <div className="p-2">Enter Player Names for {game}</div>
           {playerRows.map((player) => (
             <div className="p-2" key={player.id}>
-              <label className="p-2 m-2">Player {player.id}</label>
+              <label className="p-2 m-2 font-mono">Player {player.id}</label>
               <input
-                className="rounded-sm font-mono"
+                className="rounded-xl font-mono scale-90 bg-pink-200 border-2 border-black text-center hover:border-green-500 "
                 type="text"
                 value={player.p_name}
                 placeholder={`name ${player.id}`}
@@ -60,11 +60,13 @@ const SelectPlayers = () => {
             </div>
           ))}
         </div>
-        <div className="">
+        <div className="mt-4">
           <Button
-            content="Start Score Recorder"
-            background="bg-green-200"
+            content="Start Score Recorder ▶︎"
+            background="bg-green-500 text-white"
             rounded="rounded-lg"
+            font_thickness="font-bold"
+            font_color="font-mono"
             padding="p-2"
             margin="m-2"
             onClick={createChart}

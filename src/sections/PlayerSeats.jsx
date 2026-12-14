@@ -1,9 +1,7 @@
 import Text from "../components/Text";
-import Button from "../components/Button";
 import Buttons from "../components/Buttons";
-import { useEffect, useState } from "react";
 
-const PlayerSeats = ({ handleSelect, playerNo }) => {
+const PlayerSeats = ({ handleSelect, playerNo, changeColor }) => {
   return (
     <>
       <div className="flex flex-row items-center">
@@ -34,12 +32,16 @@ const PlayerSeats = ({ handleSelect, playerNo }) => {
           font_size="text-sm"
         />
       </div>
-      <Buttons
-        paddingEach="pt-2 pb-2 pr-4 pl-4"
-        bgColorEach="bg-gray-300"
-        fontColorEach="text-bold text-green-900"
-        onSelect={handleSelect}
-      />
+      <div className="mt-2 mb-2">
+        <Buttons
+          paddingEach="mt-2 mb-2 mr-2 ml-2"
+          bgColorEach="bg-gray-300"
+          fontColorEach="text-bold text-green-900"
+          onSelect={handleSelect}
+          changeColor={changeColor}
+          playerNo={playerNo}
+        />
+      </div>
     </>
   );
 };

@@ -1,29 +1,21 @@
 import { useState, useEffect } from "react";
 
 function Table({ number_of_columns, playerRows }) {
-  const [numCols, setNumCols] = useState(number_of_columns);
-  const [rows, setRows] = useState([Array(3).fill("")]);
   const players = Array.isArray(playerRows) ? playerRows : [];
+  const colCount = Math.max(number_of_columns, players.length, 1);
 
-  const addRow = () => {
-    console.log("Columns for each row: " + numCols + " " + number_of_columns);
-    setRows((prev) => [...prev, Array(numCols).fill("")]);
-  };
+  const [rows, setRows] = useState(() => [Array(colCount).fill("")]);
 
   useEffect(() => {
-    console.log(
-      JSON.stringify(playerRows) + " " + number_of_columns + " " + numCols,
-    );
-    changeCols();
-  }, [number_of_columns]);
-
-  const changeCols = () => {
-    setNumCols(number_of_columns);
     setRows((prev) =>
       prev.map((row) =>
-        Array.from({ length: number_of_columns }, (_, i) => row[i] ?? ""),
+        Array.from({ length: colCount }, (_, i) => row[i] ?? ""),
       ),
     );
+  }, [colCount]);
+
+  const addRow = () => {
+    setRows((prev) => [...prev, Array(colCount).fill("")]);
   };
 
   const updateCell = (r, c, val) => {
@@ -35,48 +27,47 @@ function Table({ number_of_columns, playerRows }) {
   };
 
   return (
-    <div>
-      <table className="w-full border-collapse">
-        <thead>
-          <tr>
-            {players.map((player, i) => (
-              <th
-                key={player.id}
-                className="border border-gray-300 bg-gray-100 px-3 py-2 text-left text-sm"
-              >
-                {player.p_name || `player ${i + 1}`}
-              </th>
-            ))}
-            <th className="border border-gray-300 bg-gray-100 px-3 py-2" />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, r) => (
-            <tr key={r}>
-              {row.map((cell, c) => (
-                <td key={c} className="border border-gray-300 px-3 py-2">
-                  <input
-                    value={cell}
-                    onChange={(e) => updateCell(r, c, e.target.value)}
-                    className="w-full outline-none"
-                  />
-                </td>
-              ))}
-              <td className="border border-gray-300 px-3 py-2 text-center">
-                {
-                  <button
-                    onClick={addRow}
-                    className="text-blue-600 hover:text-blue-800 text-xl leading-none"
-                  >
-                    ➕
-                  </button>
-                }
-              </td>
-            </tr>
+    <table className="w-full border-collapse">
+      <thead>
+        <tr>
+          <th className="p-2">Round</th>
+          {players.map((player, i) => (
+            <th key={player.id ?? i} className="p-2">
+              <span className="bg-purple-400 rounded-xl px-3 py-1 cursor-pointer">
+                {player.p_name || `Player ${i + 1}`}
+              </span>
+            </th>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, rowIndex) => (
+          <tr key={rowIndex} className="bg-pink-400">
+            <td className="p-2 font-bold">Round {rowIndex + 1}</td>
+            {row.map((cell, cellIndex) => (
+              <td key={cellIndex} className="p-1">
+                <input
+                  className="p-2 w-full rounded-sm bg-green-100 font-mono"
+                  value={cell}
+                  onChange={(e) =>
+                    updateCell(rowIndex, cellIndex, e.target.value)
+                  }
+                />
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colSpan={colCount + 1} className="p-2 text-center">
+            <button type="button" onClick={addRow}>
+              Add ➕
+            </button>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
   );
 }
 

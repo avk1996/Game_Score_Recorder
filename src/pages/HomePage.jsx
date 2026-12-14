@@ -10,9 +10,12 @@ const HomePage = () => {
   const [playerNo, setPlayerNo] = useState(0);
   const [game, setGame] = useState("");
   const [highlightGame, setHighlightGame] = useState("bg-gray-200");
+  const [highlightPlayerNumber, setHighlightPlayerNumber] =
+    useState("bg-gray-200");
 
   const handleSelect = (value) => {
     setPlayerNo(value);
+    setHighlightPlayerNumber("bg-green-400 text-white");
   };
 
   const handleGameSelect = (value) => {
@@ -31,9 +34,12 @@ const HomePage = () => {
           highlightGame={highlightGame}
           gameName={game}
         />
-        <PlayerSeats handleSelect={handleSelect} playerNo={playerNo} />
+        <PlayerSeats
+          handleSelect={handleSelect}
+          playerNo={playerNo}
+          changeColor={highlightPlayerNumber}
+        />
         <Footer playerNo={playerNo} selectedGame={game} />
-        {/* <SelectPlayer selectedGame={game} playerNumber={playerNo} /> */}
       </div>
     </>
   );
