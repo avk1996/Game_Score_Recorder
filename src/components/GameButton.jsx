@@ -12,7 +12,11 @@ const GameButton = ({
 }) => {
   return (
     <>
-      <div className="flex flex-col border-2 rounded-xl bg-gray-100 p-5 m-5 hover:shadow-xl">
+      <div
+        className="flex flex-col border-2 rounded-xl bg-gray-100 p-5 m-5 transition-all ease-in-out  hover:from-purple-700 hover:to-pink-600
+  hover:shadow-lg hover:shadow-purple-500/30
+  hover:scale-[1.02]"
+      >
         <div className="flex flex-row justify-start">
           <div
             className={` ${symbol_bg} border-2 rounded-xl text-5xl pt-2 pb-2`}
@@ -23,7 +27,7 @@ const GameButton = ({
         <div className="flex flex-row justify-between items-center p-2">
           <div className="text-black font-bold text-2xl">{game_name}</div>
           <div
-            className={`${selectedColor} rounded-xl p-2 font-mono font-semibold hover:shadow-lg`}
+            className={`${selectedColor} rounded-xl p-2 font-mono font-semibold delay-200 transition-all ease-in hover:from-purple-700 hover:to-pink-600 hover:shadow-lg hover:shadow-black-500/30`}
           >
             <button onClick={() => handleSelection?.(game_name)}>select</button>
           </div>

@@ -13,10 +13,10 @@ const Button = ({
   return (
     <>
       <div
-        className={`${background} ${rounded} ${size} ${font_color} ${font_thickness} ${divPadMar} hover:shadow-md `}
+        className={`${background} ${rounded} ${size} ${font_color} ${font_thickness} ${divPadMar} duration-100 ease-in-out hover:shadow-md hover:scale-105`}
       >
         <button
-          className={`outline-2 outline-offset-2 outline-solid ${margin} ${padding}`}
+          className={`${margin} ${padding}`}
           onClick={() => onClick?.(content)}
         >
           {content}

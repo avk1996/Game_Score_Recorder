@@ -15,7 +15,7 @@ const Footer = ({ playerNo, selectedGame }) => {
         },
       });
     } else {
-      alert("Please select players and a game");
+      alert("Please select Players and a Game");
     }
   };
 
@@ -27,12 +27,11 @@ const Footer = ({ playerNo, selectedGame }) => {
           font_color="text-white"
           background="bg-green-700"
           rounded="rounded-xl"
-          margin="mr-2 mt-3"
-          padding="p-2"
+          divPadMar="p-2"
           onClick={selectPlayerNames}
         />
         <Text
-          text_content={`${selectedGame ? selectedGame : "Game"} is selected | you can switch the game by chossing the tile above`}
+          text_content={`${selectedGame ? selectedGame + " is" : "Game is not"} selected | you can switch the game by chossing the tile above`}
           font_thickness="font-bold"
           font_size="text-2xl"
           extra_properties="p-2"

@@ -14,7 +14,7 @@ const Buttons = ({
     <>
       <div className="flex flex-row size-10 items-center">
         {values.map((value) => {
-          const isMatched = value === playerNo; // or value === "target"
+          const isMatched = value === playerNo;
           return (
             <Button
               key={value}

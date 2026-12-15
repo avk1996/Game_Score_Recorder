@@ -79,7 +79,7 @@ function Table({
             {row.map((cell, cellIndex) => (
               <td key={cellIndex} className="p-1">
                 <input
-                  className="text-center scale-90 border-2 border-black p-2 w-full rounded-xl bg-green-100 font-mono hover:scale-100"
+                  className="text-center scale-90 border-2 border-black p-2 w-full rounded-xl bg-green-100 font-mono transition-all ease-in-out duration-300 hover:scale-100"
                   value={cell}
                   placeholder="score"
                   onChange={(e) =>
@@ -105,7 +105,7 @@ function Table({
           <td colSpan={colCount + 1} className="p-2 text-center">
             <button
               type="button"
-              className="border-2 border-black pr-2 pl-2 pt-1 pb-1 rounded-md hover:bg-purple-200 hover:shadow-lg"
+              className="border-2 border-black pr-2 pl-2 pt-1 pb-1 rounded-md transition-all duration-300 ease-in-out hover:bg-purple-200 hover:shadow-lg hover:translate-y-1"
               onClick={addRow}
             >
               Add ✨

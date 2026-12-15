@@ -5,7 +5,11 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      transitionDuration:{
+        '250':'250ms'
+      }
+    },
   },
   plugins: [],
 }
