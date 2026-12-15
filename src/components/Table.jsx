@@ -51,7 +51,7 @@ function Table({
   });
 
   return (
-    <table className="w-full border-collapse">
+    <table className="w-full border-collapse min-w-[600px]">
       <thead>
         <tr>
           <th className="border-2 border-black bg-purple-100 p-2 m-2 cursor-pointer">

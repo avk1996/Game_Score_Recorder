@@ -33,7 +33,7 @@ const ScorePage = () => {
           font_size="text-5xl"
           margin="mb-2"
         />
-        <div className="mt-4">
+        <div className="mt-4 overflow-auto max-h-96 w-full">
           <Table
             number_of_columns={columns}
             playerRows={playerNames}
