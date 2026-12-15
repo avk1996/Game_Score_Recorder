@@ -29,7 +29,7 @@ const GameSection = ({ selectGame, gameName }) => {
 
   return (
     <>
-      <div className="grid grid-cols-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3">
         {GAMES.map((game) => (
           <GameButton
             key={game.name}

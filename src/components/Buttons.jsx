@@ -12,7 +12,7 @@ const Buttons = ({
 
   return (
     <>
-      <div className="flex flex-row size-10 items-center">
+      <div className="grid grid-cols-4 place-items-center sm:grid-cols-6 lg:grid-cols-10 lg:gap-0">
         {values.map((value) => {
           const isMatched = value === playerNo;
           return (
