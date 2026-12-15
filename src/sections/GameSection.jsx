@@ -1,4 +1,3 @@
-import { useState } from "react";
 import GameButton from "../components/GameButton";
 const GameSection = ({ selectGame, gameName }) => {
   const GAMES = [

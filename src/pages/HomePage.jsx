@@ -2,12 +2,11 @@ import Footer from "../sections/Footer";
 import GameSection from "../sections/GameSection";
 import Header from "../sections/Header";
 import PlayerSeats from "../sections/PlayerSeats";
-import SelectPlayer from "./SelectPlayers";
 import Title from "../sections/Title";
 import { useState } from "react";
 
 const HomePage = () => {
-  const [playerNo, setPlayerNo] = useState(0);
+  const [playerNo, setPlayerNo] = useState("0");
   const [game, setGame] = useState("");
   const [highlightGame, setHighlightGame] = useState("bg-gray-200");
   const [highlightPlayerNumber, setHighlightPlayerNumber] =

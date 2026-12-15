@@ -4,14 +4,19 @@ import Text from "../components/Text";
 
 const Footer = ({ playerNo, selectedGame }) => {
   const navigate = useNavigate();
+  let allow = playerNo === "0" || selectedGame === "";
 
   const selectPlayerNames = () => {
-    navigate("/select_player", {
-      state: {
-        players: playerNo,
-        game: selectedGame,
-      },
-    });
+    if (!allow) {
+      navigate("/select_player", {
+        state: {
+          players: playerNo,
+          game: selectedGame,
+        },
+      });
+    } else {
+      alert("Please select players and a game");
+    }
   };
 
   return (
