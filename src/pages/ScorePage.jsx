@@ -7,13 +7,18 @@ import { useState } from "react";
 
 const ScorePage = () => {
   const location = useLocation();
-  const { columns, game, playerNames } = location.state || {};
-
+  const { game, playerNames } = location.state || {};
+  let { columns } = location.state;
   const [rows, setRows] = useState(() => [Array(columns).fill("")]);
 
   const columnSums = Array.from({ length: columns }, (_, c) =>
     rows.reduce((sum, row) => sum + (parseFloat(row[c]) || 0), 0),
   );
+
+  const addPlayer = () => {
+    // columns = columns + 1;
+    alert("WORK IN PROGRESS");
+  };
 
   const totalSums = columnSums.reduce((item, sum) => sum + item);
 
@@ -33,6 +38,14 @@ const ScorePage = () => {
           font_size="text-5xl"
           margin="mb-2"
         />
+        <div className="flex flex-row justify-end font-bold">
+          <button
+            className="border-2 border-black bg-violet-300 rounded-r-full p-2 duration-300 hover:translate-x-1"
+            onClick={() => addPlayer()}
+          >
+            Add Player
+          </button>
+        </div>
         <div className="mt-4 overflow-auto max-h-96 w-full">
           <Table
             number_of_columns={columns}

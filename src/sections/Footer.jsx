@@ -44,6 +44,7 @@ const Footer = ({ playerNo, selectedGame }) => {
 
   const selectPlayerNames = () => {
     if (!allow) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       setZoom(true);
     } else {
       alert("Please select Players and a Game");
