@@ -13,7 +13,7 @@ const Button = ({
   return (
     <>
       <div
-        className={`${background} ${rounded} ${size} ${font_color} ${font_thickness} ${divPadMar} duration-100 ease-in-out hover:shadow-md hover:scale-105`}
+        className={`${background} ${rounded} ${size} ${font_color} ${font_thickness} ${divPadMar} duration-300 ease-in-out hover:shadow-md hover:-translate-y-1`}
       >
         <button
           className={`${margin} ${padding}`}
