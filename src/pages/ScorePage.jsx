@@ -17,7 +17,7 @@ const ScorePage = () => {
 
   const addPlayer = () => {
     // columns = columns + 1;
-    alert("WORK IN PROGRESS");
+    alert("WORK IN PROGRESS, THANK YOU FOR YOUR PAITENCE");
   };
 
   const totalSums = columnSums.reduce((item, sum) => sum + item);
